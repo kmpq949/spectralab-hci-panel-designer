@@ -1,0 +1,13 @@
+# Sample 3-column measured fluorophore spectrum CSV (wavelength_nm, excitation_norm, emission_norm)
+wavelength,excitation,emission
+530,0.08,0.00
+545,0.28,0.00
+560,0.68,0.02
+575,0.96,0.09
+582,1.00,0.18
+595,0.48,0.68
+608,0.12,1.00
+625,0.02,0.72
+645,0.00,0.34
+670,0.00,0.11
+700,0.00,0.03

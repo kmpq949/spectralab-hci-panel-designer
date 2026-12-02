@@ -1,0 +1,13 @@
+# Sample measured emission bandpass filter curve (wavelength_nm, transmission_0_to_1)
+wavelength,transmission
+565,0.000
+572,0.002
+577,0.120
+580,0.880
+585,0.950
+595,0.960
+605,0.950
+610,0.870
+613,0.110
+618,0.002
+625,0.000
