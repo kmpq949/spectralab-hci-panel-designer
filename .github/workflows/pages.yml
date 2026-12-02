@@ -3,6 +3,8 @@ name: Deploy SpectraLab Static Build to GitHub Pages
 # Note: Do not enable public GitHub Pages without explicit authorization.
 # Verify repository visibility and Pages access controls before triggering deployment.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
