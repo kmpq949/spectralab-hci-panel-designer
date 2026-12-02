@@ -1,0 +1,27 @@
+{
+  "datasetVersion": "2026.12-fpbase-v1",
+  "fetchedAt": "2026-12-02T05:44:28.380Z",
+  "verifiedFullSpectraCount": 156,
+  "verifiedOrganicDyeCount": 80,
+  "verifiedFluorescentProteinCount": 36,
+  "verifiedFunctionalProbeCount": 40,
+  "multiStateFluorophoreCount": 3,
+  "peakOnlyReferenceCount": 8,
+  "verifiedSpectraSha256": "1d328d43f777893af7655b71801fe379f912e298c241167b944572edfc37b1c2",
+  "sources": [
+    {
+      "name": "FPbase",
+      "url": "https://www.fpbase.org/",
+      "api": "https://www.fpbase.org/graphql/",
+      "citation": "Lambert, TJ (2019) FPbase: a community-editable fluorescent protein database. Nature Methods. 16, 277-278. doi:10.1038/s41592-019-0352-8",
+      "license": "FPbase Open Data Policy (copyright-free for non-commercial and commercial use; CC BY-SA 4.0 attribution required)",
+      "redistributionAuthorized": true
+    },
+    {
+      "name": "Manufacturer Peak-Only Reference Entries",
+      "url": "https://www.thermofisher.com/us/en/home/life-science/cell-analysis/fluorophores.html",
+      "license": "Peak maxima metadata only; full spectra NOT redistributed — user CSV import supported",
+      "redistributionAuthorized": false
+    }
+  ]
+}

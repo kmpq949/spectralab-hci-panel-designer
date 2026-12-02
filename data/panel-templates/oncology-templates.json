@@ -1,0 +1,124 @@
+[
+  {
+    "id": "tpl-cell-cycle-apoptosis",
+    "name": "Cell Cycle & Apoptosis",
+    "category": "Oncology Proliferation & Death",
+    "description": "Candidate multiplex marker collection for S-phase (EdU), mitosis (pH3), proliferation (Ki67), and apoptosis (Cleaved Caspase-3, Cleaved PARP) with nuclear segmentation.",
+    "workflowCaveats": [
+      "Candidate marker template — NOT an automatically validated simultaneous panel. Pass through the compatibility and spillover engine.",
+      "Click-iT EdU copper-catalyzed chemistry can quench fluorescent proteins and alter certain antibody epitopes; perform EdU click reaction in the validated staining order."
+    ],
+    "markers": [
+      { "targetProtein": "Nuclei (DNA)", "pathway": "Cell Cycle / Segmentation", "abundance": "very-high", "subcellularLocalization": "Nucleus", "stainingType": "functional-probe", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Hoechst 33342", "importance": "essential", "notes": "Nuclear segmentation & DNA content" },
+      { "targetProtein": "EdU (Click-iT S-phase)", "pathway": "Cell Cycle (S-phase)", "abundance": "high", "subcellularLocalization": "Nucleus", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 488", "importance": "essential", "notes": "EdU azide dye conjugate" },
+      { "targetProtein": "Phospho-Histone H3 (Ser10)", "pathway": "Cell Cycle (Mitosis)", "abundance": "medium", "subcellularLocalization": "Nucleus (Mitotic)", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 568", "importance": "high", "notes": "Mitotic index marker" },
+      { "targetProtein": "Ki67", "pathway": "Proliferation", "abundance": "high", "subcellularLocalization": "Nucleus", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 647", "importance": "high", "notes": "Pan-proliferation marker (G1/S/G2/M)" },
+      { "targetProtein": "Cleaved Caspase-3 (Asp175)", "pathway": "Apoptosis", "abundance": "low", "subcellularLocalization": "Cytoplasm / Nucleus", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 594", "importance": "essential", "notes": "Early-mid apoptotic executioner; evaluate TRITC/Texas Red spillover" },
+      { "targetProtein": "Cleaved PARP (Asp214)", "pathway": "Apoptosis", "abundance": "low", "subcellularLocalization": "Nucleus", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 750", "importance": "standard", "notes": "Nuclear apoptosis confirmation in Cy7 channel" }
+    ]
+  },
+  {
+    "id": "tpl-dna-damage-response",
+    "name": "DNA Damage Response (DDR)",
+    "category": "Oncology DNA Repair",
+    "description": "Candidate marker collection for double-strand break signaling, replication stress, and homologous recombination foci.",
+    "workflowCaveats": [
+      "Seven candidate markers — check whether all channels are independently available on the active microscope or split into sequential imaging rounds.",
+      "Nuclear foci colocalization (Gamma-H2AX, 53BP1, RAD51, pRPA32) is highly sensitive to directional spectral spillover; prioritize low-spillover pairs."
+    ],
+    "markers": [
+      { "targetProtein": "Nuclei (Hoechst)", "pathway": "Segmentation", "abundance": "very-high", "subcellularLocalization": "Nucleus", "stainingType": "functional-probe", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Hoechst 33342", "importance": "essential", "notes": "Nuclear mask" },
+      { "targetProtein": "EdU", "pathway": "Replication", "abundance": "high", "subcellularLocalization": "Nucleus", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 488", "importance": "high", "notes": "S-phase gating for RAD51" },
+      { "targetProtein": "Gamma-H2AX (Ser139)", "pathway": "DSB Signaling", "abundance": "high", "subcellularLocalization": "Nuclear Foci", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 647", "importance": "essential", "notes": "Bright DSB marker; avoid bleeding into weak RAD51" },
+      { "targetProtein": "53BP1", "pathway": "NHEJ Repair", "abundance": "medium", "subcellularLocalization": "Nuclear Foci", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 568", "importance": "high", "notes": "53BP1 nuclear bodies / foci" },
+      { "targetProtein": "RAD51", "pathway": "Homologous Recombination", "abundance": "low", "subcellularLocalization": "Nuclear Foci", "stainingType": "indirect-secondary", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 594", "importance": "essential", "notes": "Low-abundance foci; verify spillover from 53BP1" },
+      { "targetProtein": "Phospho-RPA32 (S4/S8)", "pathway": "Replication Stress", "abundance": "low", "subcellularLocalization": "Nuclear Foci", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 750", "importance": "standard", "notes": "ssDNA resection / replication stress" },
+      { "targetProtein": "Phospho-KAP1 (S824)", "pathway": "ATM Signaling", "abundance": "medium", "subcellularLocalization": "Nucleus", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "CF405S", "importance": "optional", "notes": "Consider sequential round if CFP* / DAPI overlap is unacceptable" }
+    ]
+  },
+  {
+    "id": "tpl-adc-internalization",
+    "name": "ADC Internalization & Trafficking",
+    "category": "Biologics / ADC Oncology",
+    "description": "Candidate markers for tracking antibody-drug conjugate surface binding, early endosomes (EEA1), late endosomes (Rab7), and lysosomes (LAMP1 / LysoTracker).",
+    "workflowCaveats": [
+      "LysoTracker is a live-cell acidotropic probe (most variants are NOT aldehyde-fixable, except partial retention of DND-99). Combining LysoTracker with fixed-cell antibodies (EEA1/LAMP1/Rab7) typically requires live-then-fix sequential imaging.",
+      "Ensure quantitative colocalization between Fluorescent ADC and endolysosomal markers has <1% directional spillover."
+    ],
+    "markers": [
+      { "targetProtein": "Nuclei (Hoechst)", "pathway": "Segmentation", "abundance": "very-high", "subcellularLocalization": "Nucleus", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "Hoechst 33342", "importance": "essential", "notes": "Cell segmentation" },
+      { "targetProtein": "Plasma Membrane Marker", "pathway": "Cell Boundary", "abundance": "high", "subcellularLocalization": "Plasma Membrane", "stainingType": "functional-probe", "assayMode": "fixed-cell", "suggestedFluorophoreName": "CellMask Deep Red plasma membrane stain", "importance": "high", "notes": "Cytoplasm/surface segmentation" },
+      { "targetProtein": "Fluorescent ADC", "pathway": "ADC Trafficking", "abundance": "medium", "subcellularLocalization": "Membrane / Endolysosome", "stainingType": "direct-conjugate", "assayMode": "live-cell", "suggestedFluorophoreName": "Alexa Fluor 488", "importance": "essential", "notes": "Labeled antibody-drug conjugate" },
+      { "targetProtein": "EEA1", "pathway": "Early Endosome", "abundance": "medium", "subcellularLocalization": "Early Endosomes", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 568", "importance": "high", "notes": "Fixed-cell immunofluorescence" },
+      { "targetProtein": "LAMP1", "pathway": "Lysosome", "abundance": "high", "subcellularLocalization": "Lysosomes", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 647", "importance": "essential", "notes": "Lysosomal colocalization target" },
+      { "targetProtein": "LysoTracker", "pathway": "Acidic Lysosome (Live)", "abundance": "high", "subcellularLocalization": "Lysosomes", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "LysoTracker Red DND-99", "importance": "standard", "notes": "Live-cell imaging stage (verify fixation workflow)" },
+      { "targetProtein": "Rab7", "pathway": "Late Endosome", "abundance": "low", "subcellularLocalization": "Late Endosomes", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 750", "importance": "standard", "notes": "Late endosomal trafficking" }
+    ]
+  },
+  {
+    "id": "tpl-senescence",
+    "name": "Cellular Senescence",
+    "category": "Oncology Senescence",
+    "description": "Candidate multiplex markers for therapy-induced senescence: cell-cycle arrest (p21, p16, loss of Ki67), nuclear envelope remodeling (Lamin B1), and SA-β-Gal activity.",
+    "workflowCaveats": [
+      "SPiDER-βGal (SA-β-Gal probe) is a peak-only reference entry until a measured spectrum CSV is imported; perform enzymatic staining prior to permeabilization/antibody incubation."
+    ],
+    "markers": [
+      { "targetProtein": "Nuclei (Hoechst)", "pathway": "Nuclear Morphology", "abundance": "very-high", "subcellularLocalization": "Nucleus", "stainingType": "functional-probe", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Hoechst 33342", "importance": "essential", "notes": "Nuclear enlargement & SAHF" },
+      { "targetProtein": "Ki67", "pathway": "Proliferation Loss", "abundance": "medium", "subcellularLocalization": "Nucleus", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 488", "importance": "essential", "notes": "Expected low/absent in senescent cells" },
+      { "targetProtein": "p21 (WAF1/Cip1)", "pathway": "CDK Inhibitor", "abundance": "low", "subcellularLocalization": "Nucleus", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 568", "importance": "essential", "notes": "p53-dependent arrest" },
+      { "targetProtein": "p16 (INK4a)", "pathway": "CDK Inhibitor", "abundance": "low", "subcellularLocalization": "Nucleus / Cytoplasm", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 647", "importance": "high", "notes": "Late senescence maintenance" },
+      { "targetProtein": "Lamin B1", "pathway": "Nuclear Lamina", "abundance": "high", "subcellularLocalization": "Nuclear Envelope", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 750", "importance": "high", "notes": "Downregulated during senescence" },
+      { "targetProtein": "SA-β-Gal Probe", "pathway": "Lysosomal Senescence", "abundance": "medium", "subcellularLocalization": "Cytoplasm / Lysosomes", "stainingType": "functional-probe", "assayMode": "fixed-cell", "suggestedFluorophoreName": "SPiDER-βGal (SA-β-Gal Probe)", "importance": "standard", "notes": "Peak-only reference — import measured CSV to enable quantitative spillover calculation" }
+    ]
+  },
+  {
+    "id": "tpl-mitochondrial-function",
+    "name": "Mitochondrial Function & Integrity",
+    "category": "Bioenergetics & Toxicity",
+    "description": "Candidate markers for mitochondrial membrane potential (TMRE/TMRM), mitochondrial mass (MitoTracker / TOM20), and viability.",
+    "workflowCaveats": [
+      "TMRE/TMRM is a live-cell potentiometric dye and is lost upon fixation; TOM20 antibody requires fixation/permeabilization. Image live probes first before fixation or split into two matched assays."
+    ],
+    "markers": [
+      { "targetProtein": "Nuclei (Hoechst)", "pathway": "Segmentation", "abundance": "very-high", "subcellularLocalization": "Nucleus", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "Hoechst 33342", "importance": "essential", "notes": "Live-cell nuclear dye" },
+      { "targetProtein": "TMRE / TMRM", "pathway": "Membrane Potential (ΔΨm)", "abundance": "medium", "subcellularLocalization": "Mitochondria", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "TMRE", "importance": "essential", "notes": "Live-cell only (non-fixable)" },
+      { "targetProtein": "MitoTracker", "pathway": "Mitochondrial Mass", "abundance": "high", "subcellularLocalization": "Mitochondria", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "MitoTracker Green FM", "importance": "high", "notes": "Potential-independent mass reference" },
+      { "targetProtein": "TOM20", "pathway": "Outer Mitochondrial Membrane", "abundance": "high", "subcellularLocalization": "Mitochondria", "stainingType": "direct-conjugate", "assayMode": "fixed-cell", "suggestedFluorophoreName": "Alexa Fluor 647", "importance": "standard", "notes": "Fixed-cell immunofluorescence (separate from live TMRE)" },
+      { "targetProtein": "Cell Death Marker", "pathway": "Viability", "abundance": "medium", "subcellularLocalization": "Nucleus (Dead Cells)", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "SYTOX Red", "importance": "high", "notes": "Impermeant dead-cell nuclear stain" }
+    ]
+  },
+  {
+    "id": "tpl-lipid-ferroptosis",
+    "name": "Lipid Metabolism & Ferroptosis",
+    "category": "Metabolic Oncology",
+    "description": "Candidate live-cell probes for neutral lipid droplets (BODIPY 493/503), lipid peroxidation (BODIPY 581/591 C11 ratiometric), fatty acid uptake, and cell death.",
+    "workflowCaveats": [
+      "BODIPY 581/591 C11 shifts from ~591 nm (reduced) to ~510 nm (oxidized), directly overlapping BODIPY 493/503 in the FITC channel! Do NOT multiplex BODIPY 493/503 simultaneously with oxidized BODIPY C11 without separate wells or sequential controls."
+    ],
+    "markers": [
+      { "targetProtein": "Nuclei (Hoechst)", "pathway": "Segmentation", "abundance": "very-high", "subcellularLocalization": "Nucleus", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "Hoechst 33342", "importance": "essential", "notes": "Nuclear segmentation" },
+      { "targetProtein": "Neutral Lipid Droplets", "pathway": "Lipid Storage", "abundance": "high", "subcellularLocalization": "Lipid Droplets", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "BODIPY 493/503", "importance": "high", "notes": "Conflicts spectrally with oxidized BODIPY C11" },
+      { "targetProtein": "Lipid Peroxidation (C11)", "pathway": "Ferroptosis", "abundance": "medium", "subcellularLocalization": "Membranes", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "BODIPY 581_591", "importance": "essential", "notes": "Ratiometric probe (reduced red -> oxidized green)" },
+      { "targetProtein": "Fatty Acid Uptake Probe", "pathway": "Lipid Transport", "abundance": "medium", "subcellularLocalization": "Cytoplasm / Droplets", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "BODIPY FL C12 (Fatty Acid Uptake)", "importance": "optional", "notes": "Peak-only reference; overlaps FITC channel" },
+      { "targetProtein": "Cell Death Marker", "pathway": "Ferroptotic Death", "abundance": "medium", "subcellularLocalization": "Nucleus (Dead Cells)", "stainingType": "functional-probe", "assayMode": "live-cell", "suggestedFluorophoreName": "SYTOX Red", "importance": "essential", "notes": "Membrane integrity loss" }
+    ]
+  },
+  {
+    "id": "tpl-organoid-viability",
+    "name": "3D Organoid Viability & Apoptosis",
+    "category": "3D Organoid Screening",
+    "description": "Candidate live-cell viability and cell-death probes for 3D tumor organoid assays.",
+    "workflowCaveats": [
+      "Acridine Orange exhibits broad green (dsDNA) and red (ssDNA/acidic organelles) emission that overlaps BOTH Calcein AM and Propidium Iodide! Select either Calcein AM + PI/SYTOX OR Acridine Orange + PI rather than combining all simultaneously."
+    ],
+    "markers": [
+      { "targetProtein": "Nuclear Marker", "pathway": "3D Nuclei", "abundance": "very-high", "subcellularLocalization": "Nucleus", "stainingType": "functional-probe", "assayMode": "organoid-live", "suggestedFluorophoreName": "Hoechst 33342", "importance": "essential", "notes": "3D nuclear penetration" },
+      { "targetProtein": "Calcein AM (Live)", "pathway": "Esterase Viability", "abundance": "very-high", "subcellularLocalization": "Cytoplasm (Live)", "stainingType": "functional-probe", "assayMode": "organoid-live", "suggestedFluorophoreName": "Calcein AM", "importance": "essential", "notes": "Live-cell intracellular esterase" },
+      { "targetProtein": "Propidium Iodide (Dead)", "pathway": "Membrane Permeability", "abundance": "high", "subcellularLocalization": "Nucleus (Dead)", "stainingType": "functional-probe", "assayMode": "organoid-live", "suggestedFluorophoreName": "Propidium Iodide", "importance": "essential", "notes": "Broad orange-red emission; inspect TRITC/Texas Red/Cy5 spillover" },
+      { "targetProtein": "Acridine Orange", "pathway": "Nucleic Acid / Viability", "abundance": "high", "subcellularLocalization": "Nucleus / Lysosomes", "stainingType": "functional-probe", "assayMode": "organoid-live", "suggestedFluorophoreName": "Acridine Orange", "importance": "optional", "notes": "Known spectral conflict with Calcein AM — evaluate compatibility" },
+      { "targetProtein": "SYTOX Red", "pathway": "Dead-Cell Alternative", "abundance": "high", "subcellularLocalization": "Nucleus (Dead)", "stainingType": "functional-probe", "assayMode": "organoid-live", "suggestedFluorophoreName": "SYTOX Red", "importance": "standard", "notes": "Far-red alternative to Propidium Iodide" },
+      { "targetProtein": "Apoptosis Marker (Caspase-3/7)", "pathway": "Apoptosis", "abundance": "low", "subcellularLocalization": "Nucleus (Apoptotic)", "stainingType": "functional-probe", "assayMode": "organoid-live", "suggestedFluorophoreName": "CellEvent Caspase-3/7 Green", "importance": "high", "notes": "Peak-only reference; overlaps Calcein AM in FITC channel" }
+    ]
+  }
+]
