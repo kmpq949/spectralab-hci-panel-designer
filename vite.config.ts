@@ -19,6 +19,10 @@ export default defineConfig({
   worker: {
     format: 'es',
   },
+  preview: {
+    host: true,
+    allowedHosts: true,
+  },
   build: {
     outDir: 'dist',
     sourcemap: true,
